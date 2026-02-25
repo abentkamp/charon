@@ -129,6 +129,9 @@ pub enum Attribute {
     VariantsSuffix(String),
     /// A doc-comment such as `/// ...`.
     DocComment(String),
+    /// A precondition for a function.
+    /// Written `#[aeneas::requires("...")]`
+    Requires(String),
     /// A non-charon-specific attribute.
     Unknown(RawAttribute),
 }

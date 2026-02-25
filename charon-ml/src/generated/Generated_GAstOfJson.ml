@@ -163,6 +163,9 @@ and attribute_of_json (ctx : of_json_ctx) (js : json) :
     | `Assoc [ ("DocComment", doc_comment) ] ->
         let* doc_comment = string_of_json ctx doc_comment in
         Ok (AttrDocComment doc_comment)
+    | `Assoc [ ("Requires", requires) ] ->
+        let* requires = string_of_json ctx requires in
+        Ok (AttrRequires requires)
     | `Assoc [ ("Unknown", unknown) ] ->
         let* unknown = raw_attribute_of_json ctx unknown in
         Ok (AttrUnknown unknown)

@@ -571,6 +571,18 @@ impl<'tcx, 'ctx> TranslateCtx<'tcx> {
 
                 Attribute::VariantsSuffix(attr.to_string())
             }
+            // `#[aeneas::requires("...")]`
+            "requires" if let Some(attr) = args => {
+                let Some(attr) = attr
+                    .strip_prefix("\"")
+                    .and_then(|attr| attr.strip_suffix("\""))
+                else {
+                    return Err(format!(
+                        "the precondition should be between quotes: `requires(\"{attr}\")`."
+                    ));
+                };
+                Attribute::Requires(attr.to_string())
+            }
             // `#[verify::start_from]`
             "start_from" => {
                 if matches!(def_id.kind, hax::DefKind::Mod) {

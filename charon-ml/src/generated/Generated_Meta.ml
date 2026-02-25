@@ -58,6 +58,8 @@ and attribute =
       (** Same as [VariantsPrefix], but appends to the name instead of
           pre-pending. *)
   | AttrDocComment of string  (** A doc-comment such as [/// ...]. *)
+  | AttrRequires of string
+      (** A precondition for a function. Written [#[aeneas::requires("...")]] *)
   | AttrUnknown of raw_attribute  (** A non-charon-specific attribute. *)
 
 and file = {
